@@ -1,0 +1,65 @@
+CREATE DATABASE HospitalDB;
+USE HospitalDB;
+
+-- 1. Departments Table
+CREATE TABLE Departments (
+    DepartmentID INT PRIMARY KEY AUTO_INCREMENT,
+    DepartmentName VARCHAR(100),
+    Location VARCHAR(100)
+);
+
+-- 2. Patients Table
+CREATE TABLE Patients (
+    PatientID INT PRIMARY KEY AUTO_INCREMENT,
+    PatientName VARCHAR(100),
+    DOB DATE,
+    Address TEXT,
+    PhoneNumber VARCHAR(15)
+);
+
+-- 3. Doctors Table
+CREATE TABLE Doctors (
+    DoctorID INT PRIMARY KEY AUTO_INCREMENT,
+    DoctorName VARCHAR(100),
+    Specialty VARCHAR(100),
+    DepartmentID INT,
+    FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID)
+);
+
+-- 4. Appointments Table
+CREATE TABLE Appointments (
+    AppointmentID INT PRIMARY KEY AUTO_INCREMENT,
+    PatientID INT,
+    DoctorID INT,
+    AppointmentDate DATETIME,
+    Created_At TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (PatientID) REFERENCES Patients(PatientID),
+    FOREIGN KEY (DoctorID) REFERENCES Doctors(DoctorID)
+);
+
+
+SELECT DoctorName, Specialty 
+FROM Doctors 
+WHERE Specialty IN ('Cardiology', 'Neurology', 'Orthopedics');
+
+INSERT INTO Departments (DepartmentName, Location) VALUES 
+('Cardiology', 'Wing A, 2nd Floor'),
+('Neurology', 'Wing B, 3rd Floor'),
+('Orthopedics', 'Wing A, 1st Floor'),
+('General Medicine', 'Main Block, Ground Floor');
+
+INSERT INTO Doctors (DoctorName, Specialty, DepartmentID) VALUES 
+('Dr. Alice Smith', 'Cardiology', 1),
+('Dr. Bob Jones', 'Neurology', 2),
+('Dr. Charlie Brown', 'Orthopedics', 3),
+('Dr. Diana Prince', 'General Medicine', 4);
+
+INSERT INTO Patients (PatientName, DOB, Address, PhoneNumber) VALUES 
+('John Doe', '1985-10-12', '123 Maple St, Ubuntu City', '555-1234'),
+('Jane Smith', '2005-03-25', '456 Oak Ave, Linux Town', '555-5678'),
+('Mike Ross', '1992-07-08', '789 Pine Rd, Tech Village', '555-9012');
+
+INSERT INTO Appointments (PatientID, DoctorID, AppointmentDate) VALUES 
+(1, 1, '2026-05-10 10:00:00'),
+(2, 2, '2026-05-10 11:30:00'),
+(3, 3, '2026-05-11 09:00:00');
